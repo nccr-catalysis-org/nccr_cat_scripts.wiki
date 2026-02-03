@@ -12,3 +12,4 @@ The modules within the package are:
 * **zip-utils**, which includes functionalities for extraction from zip, tar, and rar and compression into zip files,
 * **tab-utils**, which includes a wide range of functionalities (processing, conversion, etc...) for tabular data (xlsx, csv, tsv...)
 
+For any feedback, to report a bug, or to request a feature, contact: [admin@nccr-catalysis.ch](mailto:admin@nccr-catalysis.ch)
