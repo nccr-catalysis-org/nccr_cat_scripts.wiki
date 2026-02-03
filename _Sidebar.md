@@ -1,4 +1,4 @@
-### Navigation
+### Pages
 ### [[Home]]
 ### [[Installation guide]]
 ### [[General introduction]]
