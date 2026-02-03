@@ -1,3 +1,4 @@
+# What is nccr_cat_scripts
 The aim of this repository is to contain code useful to the NCCR Catalysis community at large, rather than specific research fields.
 
 At the moment, this consists mainly of utilities to work with research datasets.
