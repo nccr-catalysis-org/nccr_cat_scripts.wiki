@@ -1,5 +1,5 @@
 ### Pages
-### [[What is nccr_cat_scripts]]
+### [[Home]]
 ### [[Installation guide]]
 ### [[General introduction]]
 ### [[Text‐enc]]
