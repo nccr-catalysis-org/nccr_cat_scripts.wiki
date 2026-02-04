@@ -20,6 +20,16 @@ If you do not know how to use a command you can run
 
 or check this documentation.
 
+# Logging
+There are 5 levels of logging: debug, info, warning, error, and critical. Every message starts by telling you what level of logging it belongs to.
+
+The default logging level is "INFO" but you can set it to a different level also in the CLI by using:
+```
+module-name -l [DEBUG|WARNING|ERROR|CRITICAL] [command] [options]
+```
+
+The recommended use is with "WARNING" if the default "INFO" provides excessively verbose output. Higher levels are discouraged.
+
 # A general point on processing
 A lot of operations in this module can be performed either in place or providing a destination. If the operation is performed on a file, inplace overwrites the file while destination creates a processed file - whatever the processing is - at the destination. For folders, inplace acts on the files in the folder and its subfolders recursively (i.e. further down the folder tree) , while providing a destination produces a copy of the desired folder and its subfolders recursively where the files that match the appropriate characteristics (extension or specific details of the content) have been processed.
 
