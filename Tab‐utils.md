@@ -29,6 +29,7 @@ You will need to select one and only one of these options.
 --strip-text  # only check for spaces at the beginning or the end of the cell value
 --strip-unpad  # check for both of the above
 --multi-table  # check for potential multi-table sheets
+--reading-info # detect how many levels of labels there are and print to screen one-line reads to add to README
 ```
 ### Process options
 ```
@@ -38,7 +39,9 @@ You will need to select one and only one of these options.
 --vsplit-tables # split vertically-stacked tables (more details below)
 --vsplit-into-two-columns-tables  # split vertically-stacked tables into two columns tables (more details below)
 --hsplit-tables  # split horizontally-stacked tables (more details below)
---split-all-tables # detect tales in 2 dimensions (NB. read further info below)
+--split-all-tables  # detect tales in 2 dimensions (NB. read further info below)
+--split-to-multiindex  # takes sheet with split tables and rearranges it to make it readable as a multiIndex
+--multiindex-fix-missing-cells  # if a multiIndex sheet is missing repeating cells, rewrites it without missing cells
 ```
 
 You will also need to provide either `--inplace` to edit files in place or `--destination DESTINATION` to provide either a filename (for files) or a folder.
@@ -85,20 +88,25 @@ check_multitable_folder(folder)
 ```
 
 ### Processing
-The main forward-facing functions to process are:
+The main forward-facing functions to process are listed below with some explanation of the arguments.
+Keep in mind that while some "outer" functions expect a "destination", many "inner" functions use a "desftfol", i.e. the destination folder, and a "destfbname", i.e. a destination file basename. This is to allow the user to provide either a folder or a file as "destination" to the outer functions or the CLI.
+
 ```
 unpad_strip_file(file, dest, ext, unpad, strip_text)  # provide dest == file to edit inplace. unpad and strip_text are booleans controlling what you want to perform
 unpad_strip_recursively(folder, dest, unpad, strip_text)
-vsplit_tables(file, in_format=[extension, optional], out_format=[desired output format, optional], inplace=args.inplace, destination=[destination path, optional])
-vsplit_into_two_colum_tables(file, in_format=[extension, optional], out_format=[desired output format, optional], inplace=args.inplace, destination=[destination path, optional])
-hsplit_tables(file, in_format=[extension, optional], out_format=[desired output format, optional], inplace=args.inplace, destination=[destination path, optional])
-split_tables_file(file, in_format=[extension, optional], out_format=[desired output format, optional], inplace=args.inplace, destination=[destination path, optional])
-process_recursively(folder,split_func, out_format=None, destination=None, inplace=False)  # split func is one of the 4 functions above, the other arguments are described in the lines above
+vsplit_tables(file, in_format=[extension, optional], out_format=[desired output format, optional], inplace=False, destfol=[destination folder], destfbname=[destination file basename])
+vsplit_into_two_colum_tables(file, in_format=[extension, optional], out_format=[desired output format, optional], inplace=False, destfol=[destination folder], destfbname=[destination file basename])
+hsplit_tables(file, in_format=[extension, optional], out_format=[desired output format, optional], inplace=False, destfol=[destination folder], destfbname=[destination file basename])
+split_tables_file(file, in_format=[extension, optional], out_format=[desired output format, optional], inplace=False, destfol=[destination folder], destfbname=[destination file basename])
+split_tables_to_multiindex(file, in_format=[extension, optional], out_format=[desired output format, optional], inplace=False, destfol=[destination folder], destfbname=[destination file basename])
+fix_missing_cells_multiindex(file_path, in_format=[extension, optional], out_format=[desired output format, optional], destfol=[destination folder], destfbname=[destination file basename], inplace=False)  # fixes missing cells in a multiIndex
+process_recursively(folder, split_func, out_format=[desired output format, optional], destination=None, inplace=False, formats_to_process=[default is csv, tsv, xlsx, xls])  # split func is one of the functions above, the other arguments are described in the lines above
+detect_and_read_multiindex(file, in_format=[extension, optional])  # tries to detect the number of levels for columns and index and reads the sheet
 ```
 
 ### Converting
 The main forward-facing functions to convert are:
 ```
-convert_file(file, out_format=None, destination=None, inplace=False)
-process_recursively(folder,convert_file, out_format=None, destination=None, inplace=False, in_format=None)
+convert_file(file, out_format=[desired output format], destfol=[destination folder], destfbname=[destination file basename], inplace=False, sep=[separator in the source file, if not provided it is based on the extension], keep_nontabular=[default is True, which keeps any header non-tabular data as comments marked with #])
+process_recursively(folder, convert_file, inplace=False,destination=[destination folder] ,out_format=[desired output format], formats_to_process=[the formats to convert], sep=[the separator used in the source files if not standard])
 ```
